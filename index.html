@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게임 선택 - Game Launcher</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .game-icon {
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .game-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .game-subtitle {
+            font-size: 1rem;
+            color: #666;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .game-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .game-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            background: #f0f0f0;
+            color: #666;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .play-button {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .play-button:hover {
+            opacity: 0.9;
+        }
+
+        .play-button:active {
+            transform: scale(0.98);
+        }
+
+        .coming-soon {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .coming-soon .play-button {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .coming-soon-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ff6b6b;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 게임 선택</h1>
+        <p class="subtitle">플레이할 게임을 선택하세요</p>
+
+        <div class="games-grid">
+            <!-- Game 1: Awakened Room -->
+            <div class="game-card" onclick="playGame('awakened-room')">
+                <div class="game-icon">🚪</div>
+                <h2 class="game-title">깨어난 방</h2>
+                <p class="game-subtitle">Awakened Room</p>
+                <p class="game-description">
+                    미스터리한 방에서 깨어난 당신. 올바른 문을 찾아 괴물로부터 탈출하세요!
+                </p>
+                <div class="game-tags">
+                    <span class="tag">🎭 호러</span>
+                    <span class="tag">🧩 퍼즐</span>
+                    <span class="tag">🏃 탈출</span>
+                    <span class="tag">👻 3D</span>
+                </div>
+                <button class="play-button">플레이하기 ▶</button>
+            </div>
+
+            <!-- Game 2: Jump Map -->
+            <div class="game-card" onclick="playGame('jump-map')">
+                <div class="game-icon">🏃</div>
+                <h2 class="game-title">점프맵</h2>
+                <p class="game-subtitle">Jump Map Challenge</p>
+                <p class="game-description">
+                    다양한 플랫폼을 점프하며 20개의 스테이지를 클리어하세요! 6가지 특수 발판을 활용하여 골인 지점까지 도달하세요.
+                </p>
+                <div class="game-tags">
+                    <span class="tag">🎯 플랫포머</span>
+                    <span class="tag">⏱️ 타임어택</span>
+                    <span class="tag">🎮 액션</span>
+                    <span class="tag">🌟 3D</span>
+                </div>
+                <button class="play-button">플레이하기 ▶</button>
+            </div>
+
+            <!-- Game 3: Placeholder for future game -->
+            <div class="game-card coming-soon">
+                <div class="coming-soon-badge">Coming Soon</div>
+                <div class="game-icon">❓</div>
+                <h2 class="game-title">새로운 게임</h2>
+                <p class="game-subtitle">New Game</p>
+                <p class="game-description">
+                    곧 공개될 새로운 게임! 어떤 게임이 될지 기대해주세요.
+                </p>
+                <div class="game-tags">
+                    <span class="tag">🎮 TBD</span>
+                    <span class="tag">🌟 곧 공개</span>
+                </div>
+                <button class="play-button">준비중...</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function playGame(gameId) {
+            switch(gameId) {
+                case 'awakened-room':
+                    // 깨어난 방 게임으로 이동
+                    window.location.href = 'https://tpghks521.github.io/awakened-room-game/';
+                    break;
+                case 'jump-map':
+                    // 점프맵 게임으로 이동
+                    window.location.href = 'https://tpghks521.github.io/jump-map-game/';
+                    break;
+                default:
+                    alert('게임이 준비중입니다!');
+            }
+        }
+    </script>
+</body>
+</html>
